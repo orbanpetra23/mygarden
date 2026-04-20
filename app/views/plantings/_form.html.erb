@@ -1,0 +1,46 @@
+<%= form_with model: planting do |f| %>
+  <% if planting.errors.any? %>
+    <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+      <h3>Hoppá! <%= planting.errors.count %> hiba történt:</h3>
+      <ul>
+        <% planting.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :seed_id, "Válassz magot" %><br>
+    <%= f.collection_select :seed_id, Seed.all, :id, :name, { prompt: "Válassz egy magot..." } %>
+  </div>
+
+  <div>
+    <%= f.label :year, "Év" %><br>
+    <%= f.number_field :year, value: planting.year || Time.now.year %>
+  </div>
+
+  <div>
+    <%= f.label :actual_location, "Helyszín (Ágyás száma 1-10)" %><br>
+    <%= f.number_field :actual_location %>
+  </div>
+
+  <div>
+    <%= f.label :inside_planting_date, "Benti ültetés napja" %><br>
+    <%= f.date_field :inside_planting_date %>
+  </div>
+
+  <div>
+    <%= f.label :when_was_planted_outside, "Kinti ültetés napja" %><br>
+    <%= f.date_field :when_was_planted_outside %>
+  </div>
+
+  <div>
+    <%= f.label :notes, "Megjegyzések" %><br>
+    <%= f.text_area :notes %>
+  </div>
+
+  <div style="margin-top: 15px;">
+    <%= f.submit planting.persisted? ? "Ültetés módosítása" : "Ültetés rögzítése" %>
+  </div>
+<% end %>

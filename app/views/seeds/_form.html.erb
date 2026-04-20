@@ -1,0 +1,61 @@
+<h2>
+  <%= @seed.persisted? ? "Mag adatainak módosítása" : "Új mag regisztrálása" %>
+</h2>
+
+<%= form_with model: seed do |form| %>
+
+  <% if seed.errors.any? %>
+    <div id="error_explanation" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+      <h3>Hoppá! <%= seed.errors.count %> hiba akadályozta meg a mentést:</h3>
+      <ul>
+        <% seed.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :brand %>
+    <%= form.text_field :brand %>
+  </div>
+
+  <div>
+    <%= form.label :start_method %>
+    <%= form.select :start_method, Seed.start_methods.keys %>
+  </div>
+
+  <div>
+    <%= form.label :recommended_location %>
+    <%= form.select :recommended_location, Seed.recommended_locations.keys %>
+  </div>
+
+  <div>
+    <%= form.label :when_to_plant_outside %>
+    <%= form.number_field :when_to_plant_outside %>
+  </div>
+
+  <div>
+    <%= form.label :when_to_plant_inside %>
+    <%= form.number_field :when_to_plant_inside %>
+  </div>
+
+  <div>
+    <%= form.label :quantity_available %>
+    <%= form.number_field :quantity_available %>
+  </div>
+
+  <div>
+    <%= form.label :seed_notes %>
+    <%= form.text_area :seed_notes %>
+  </div>
+
+  <div>
+    <%= form.submit "Submit" %>
+  </div>
+<% end %>

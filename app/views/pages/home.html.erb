@@ -1,0 +1,80 @@
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">OurGarden</h1>
+    <p class="lead text-muted">Kert nyilvántartó alkalmazás</p>
+    <p class="fs-5"><%= Date.today.strftime("%Y. %m. %d.") %></p>
+  </div>
+
+    <% if @weather.present? %>
+        <div class="card shadow-sm mt-5">
+            <div class="card-body">
+            <h3 class="card-title mb-3">Mai időjárás – Szigetszentmiklós</h3>
+
+            <div class="row text-center">
+                <div class="col-md-2">
+                <p class="mb-1 text-muted">Most</p>
+                <p class="fs-4 fw-bold"><%= @weather[:current_temperature] %>°C</p>
+                </div>
+
+                <div class="col-md-2">
+                <p class="mb-1 text-muted">Minimum ma</p>
+                <p class="fs-5"><%= @weather[:min_temperature] %>°C</p>
+                </div>
+
+                <div class="col-md-2">
+                <p class="mb-1 text-muted">Maximum ma</p>
+                <p class="fs-5"><%= @weather[:max_temperature] %>°C</p>
+                </div>
+
+                <div class="col-md-2">
+                <p class="mb-1 text-muted">Eső valószínűség</p>
+                <p class="fs-5"><%= @weather[:precipitation_probability_max] %>%</p>
+                </div>
+
+                <div class="col-md-2">
+                <p class="mb-1 text-muted">Csapadék most</p>
+                <p class="fs-5"><%= @weather[:current_precipitation] %> mm</p>
+                </div>
+
+                <div class="col-md-2">
+                <p class="mb-1 text-muted">Szél</p>
+                <p class="fs-5"><%= @weather[:current_wind_speed] %> km/h</p>
+                </div>
+            </div>
+            </div>
+        </div>
+        <% else %>
+        <div class="alert alert-warning mt-5">
+            Az időjárási adatok jelenleg nem elérhetők.
+        </div>
+    <% end %>
+
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="card-title">Magok</h3>
+          <p class="card-text">
+            Itt látható az összes készleten lévő mag, leltárként üzemel.
+          </p>
+          <%= link_to "Lássam a magokat", seeds_path, class: "btn btn-success" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h3 class="card-title">Kertem</h3>
+          <p class="card-text">
+            Itt láthatóak, hogy idén mik kerültek eddig elültetésre.
+          </p>
+          <%= link_to "Lássam a kertet", plantings_path, class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%= render "shared/garden_map" %>
+</div>

@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  brand: MyString
+  start_method: MyString
+  recommended_location: MyString
+  when_to_plant_outside: 1
+  when_to_plant_inside: 1
+  quantity_available: 1
+  seed_notes: MyText
+
+two:
+  name: MyString
+  brand: MyString
+  start_method: MyString
+  recommended_location: MyString
+  when_to_plant_outside: 1
+  when_to_plant_inside: 1
+  quantity_available: 1
+  seed_notes: MyText

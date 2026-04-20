@@ -1,0 +1,63 @@
+<div class="mt-5 text-center">
+
+        <h2 class="mb-4">Kert visual</h2>
+
+            <div class="garden-layout">
+
+                <div class="garden-section">
+                    <% greenhouse_plantings = @plantings_by_location[10] || [] %>
+                    <% greenhouse_names = greenhouse_plantings.map { |p| p.seed.name }.join(", ") %>
+
+                    <div class="garden-box greenhouse"
+                        role="button"
+                        data-bs-toggle="modal"
+                        data-bs-target="#gardenModal"
+                        data-location="10"
+                        data-plantings="<%= greenhouse_names %>">
+                        10. Üvegház
+                    </div>
+                </div>
+
+
+                <div class="garden-section">
+                    <div class="garden-box ground-bed">9. Földi ágyás</div>
+                    <div class="garden-box compost">Komposztláda</div>
+                </div>
+
+                <div class="garden-section">
+                    <div class="garden-box ground-bed">8. Földi ágyás</div>
+                    <div class="garden-box large-bed">1. Nagy magaságyás</div>
+                </div>
+
+                <div class="garden-section">
+                    <div class="small-bed-row">
+                        <div class="garden-box small-bed">7. Kis m.ágyás</div>
+                        <div class="garden-box small-bed">6. Kis m.ágyás</div>
+                    </div>
+                    <div class="garden-box large-bed">2. Nagy magaságyás</div>
+                </div>
+
+                <div class="garden-section">
+                    <div class="small-bed-row">
+                        <div class="garden-box small-bed">5. Kis m.ágyás</div>
+                        <div class="garden-box small-bed">4. Kis m.ágyás</div>
+                    </div>
+                    <div class="garden-box large-bed">3. Nagy magaságyás</div>
+                </div>
+
+            </div>
+            <div class="modal fade" id="gardenModal" tabindex="-1" aria-labelledby="gardenModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="gardenModalLabel">Ágyás adatai</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Bezárás"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p id="gardenModalContent">Betöltés...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ 
+</div>
